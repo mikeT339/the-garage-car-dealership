@@ -46,7 +46,7 @@ CREATE TABLE transactions (
 Sample Records:
 
 INSERT INTO users (user_id, user_type, name, phone, email, place, password)
-VALUES ('U_1', 'Admin', 'Demo Admin', '9000000000', 'admin@example.com', 'Demo City', 'Admin@123');
+VALUES ('U_1', 'User', 'ABC', '9000000000', 'abc@gmail.com', 'XYZ City', 'ABC@1234');
 
 INSERT INTO cars (
     car_id, brand, model, category, year, price, price_range,

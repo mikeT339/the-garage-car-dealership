@@ -1,14 +1,14 @@
 import mysql.connector
 from datetime import datetime
 
-def signup():
-    crsobj.execute("Select user_id from users ORDER BY CAST(SUBSTRING_INDEX(user_id, '_', -1) AS UNSIGNED) DESC")
+def signup():#Registering a new user
+    crsobj.execute("Select user_id from users ORDER BY CAST(SUBSTRING_INDEX(user_id, '_', -1) AS UNSIGNED) DESC")#Allows sorting of records by numerical suffix of user id 
     x=crsobj.fetchone()[0]
     user_id='U_'+str(int(x[2:])+1)
     user_type='User'
     name=input("Enter name : ").strip()
     ph=input("Enter phone no. : ").strip()
-    while True:
+    while True:#Ensuring that the phone number entered is not duplicate
         crsobj.execute("Select phone from users")
         data=crsobj.fetchall()
         for i in data:
@@ -19,7 +19,7 @@ def signup():
         else:
             break       
     em=input("Enter email id : ").strip().lower()
-    while True:
+    while True:#Ensuring that the email entered is not duplicate
         crsobj.execute("Select email from users")
         data=crsobj.fetchall()
         for i in data:
@@ -32,7 +32,7 @@ def signup():
     pl=input("Enter place : ").strip()
     print("Password should contain at least one lowercase character, one uppercase character,one special character and one number, no spaces, and should be between 8 and 15 characters")
     pw=input("Enter password : ").strip()
-    while True:
+    while True:#Ensuring that the password meets the given requirements
         c1=c2=c3=c4=c5=0
         for i in pw:
             if i.isdigit():
@@ -65,7 +65,7 @@ def signup():
     cobj.commit()
     print("Sign Up complete")
     
-def search():
+def search():#Searching for a car in the cars table
     brand=input('Enter name of brand: ').strip()
     model=input('Enter name of model: ').strip()
     crsobj.execute("Select * from cars where brand = %s and model = %s",(brand,model))
@@ -75,7 +75,7 @@ def search():
     else:
         print(x)
         
-def brand():
+def brand():#Filtering cars in the cars table based on user inputted car brand
     brand=input('Enter name of brand: ').strip()
     crsobj.execute("Select * from cars where brand = %s ORDER BY CAST(SUBSTRING_INDEX(car_id, '_', -1) AS UNSIGNED) ASC",(brand,))
     x=crsobj.fetchall()
@@ -85,7 +85,7 @@ def brand():
         for i in x:
             print(i)
             
-def price_range():
+def price_range():#Filtering cars in the cars table based on pre-defined or user-defined (choice 4) price range
     print('1. Affordable','2. Mid-range','3. Luxury','4. Custom',sep='\n')
     ch=int(input('Enter your choice (1/2/3/4): '))
     if ch==1:
@@ -116,7 +116,7 @@ def price_range():
     else:
         print('Invalid option')
         
-def fuel_type():
+def fuel_type():#Filtering cars in the cars table based on fuel type
     print('1. Petrol','2. Diesel','3. Electric',sep='\n')
     ch=int(input('Enter your choice (1/2/3): '))
     if ch==1:
@@ -137,7 +137,7 @@ def fuel_type():
     else:
         print('Invalid option')
         
-def transmission():
+def transmission():#Filtering cars in the cars table based on transmission
     print('1. Manual','2. Automatic',sep='\n')
     ch=int(input('Enter your choice (1/2): '))
     if ch==1:
@@ -153,7 +153,7 @@ def transmission():
     else:
         print('Invalid option')
         
-def category():
+def category():#Filtering cars in the cars table based on pre-defined category
     print('1. Hatchback','2. SUV','3. Sedan','4. Sports',sep='\n')
     ch=int(input('Enter your choice (1/2/3/4): '))
     if ch==1:
@@ -179,25 +179,25 @@ def category():
     else:
         print('Invalid option')
         
-def stock_status():
+def stock_status():#Filtering cars in the cars table based on stock status
     crsobj.execute("Select brand,model,quantity,stock_status from cars ORDER BY CAST(SUBSTRING_INDEX(car_id, '_', -1) AS UNSIGNED) ASC")
     x=crsobj.fetchall()
     for i in x:
         print(i)
         
-def order_by_mileage():
+def order_by_mileage():#Ordering petrol and diesel cars based on mileage (in km/L) in descending order
     crsobj.execute("Select * from cars where fuel_type in ('Petrol','Diesel') order by mileage_kmpl desc")
     x=crsobj.fetchall()
     for i in x:
          print(i)
          
-def order_by_range():
+def order_by_range():#Ordering electric cars based on range (in km) in descending order
     crsobj.execute("Select * from cars where fuel_type = 'Electric' order by range_km desc ")
     x=crsobj.fetchall()
     for i in x:
          print(i)
     
-def payment_process(car, brand, model, car_id, type_of_transaction, price, d):
+def payment_process(car, brand, model, car_id, type_of_transaction, price, d):#Carrying out the payment process for buying or renting a car
     crsobj.execute("SELECT txn_id FROM transactions ORDER BY CAST(SUBSTRING_INDEX(txn_id, '_', -1) AS UNSIGNED) DESC LIMIT 1;")
     a=crsobj.fetchone()[0]
     txn_id=a[:2]+str(int(a[2:])+1)
@@ -296,7 +296,8 @@ def payment_process(car, brand, model, car_id, type_of_transaction, price, d):
             x=crsobj.fetchall()
             payment_ref='REF'+str(len(x)+1)
         else:
-           payment_ref=None 
+           payment_ref=None
+        #printing transaction receipt
         print('\n')
         print('THE GARAGE')
         print('Transaction id: ',txn_id)
@@ -323,13 +324,13 @@ def payment_process(car, brand, model, car_id, type_of_transaction, price, d):
         crsobj.execute('UPDATE cars set stock_status="Out of Stock" where quantity=0')
         cobj.commit()
         
-def past_transactions():
+def past_transactions():#Allows users to revisit their past transactions
     crsobj.execute("Select * from transactions where user_id=%s ORDER BY CAST(SUBSTRING_INDEX(txn_id, '_', -1) AS UNSIGNED) ASC",(user_id,))
     x=crsobj.fetchall()
     for i in x:
         print(i)
         
-def buy():
+def buy():#Buying a car
     car=input('Enter name of car you want to buy: ').strip()
     brand=car.split()[0]
     model=' '.join(car.split()[1:])
@@ -348,7 +349,7 @@ def buy():
             type_of_transaction='Buy'
             payment_process(car, brand, model, car_id, type_of_transaction, price, d)
             
-def rent():
+def rent():#Renting a car
     car=input('Enter name of car you want to rent: ').strip()
     brand=car.split()[0]
     model=' '.join(car.split()[1:])
@@ -367,7 +368,7 @@ def rent():
             type_of_transaction='Rent'
             payment_process(car, brand, model, car_id, type_of_transaction, price, d)
             
-def users_table():
+def users_table():#Allows admin to view and update the users table
     while True:
         print("1. Display users table","2. Update details of a user","3. Exit",sep="\n")
         c = int(input("Enter choice(1/2/3): "))
@@ -399,7 +400,7 @@ def users_table():
         else:
             print("invalid choice")
             
-def cars_table():
+def cars_table():#Allows admin to view cars table, add and update records in it, or to change the quantity of a car
   while True:
     print("1. Display cars table","2. Add a record","3. Update a record","4. Change quantity of car","5. Exit",sep = '\n')
     c = int(input("Enter choice(1/2/3/4/5): "))
@@ -470,7 +471,7 @@ def cars_table():
     else:
         print("Invalid Choice")
 
-def transactions_table():
+def transactions_table():#Allows admim to view transaction table and change the status of pending payments to 'paid'
     while True:
         print("1. Display transactions table")
         print("2. Change transaction status of a cash transaction from pending to paid ")
@@ -501,7 +502,7 @@ def transactions_table():
         else:
             print("Invalid Choice")
             
-def user():
+def user():#User Interface
     while True:
         print('1. Display all cars','2. Search for a car','3. Filter cars based on brand','4. Filter cars based on price range','5. Filter cars based on category','6. Filter cars based on fuel type','7. Filter cars based on transmission','8. Filter cars based on stock status','9. Filter petrol and diesel cars based on mileage','10. Filter electric cars based on range','11. Buy a car','12. Rent a car','13. View your past transactions','14. Log out',sep='\n')
         c=int(input('Enter your choice(1/2/3/4/5/6/7/8/9/10/11/12/13/14): '))
@@ -543,7 +544,7 @@ def user():
         else:
             print('Invalid option')
             
-def admin():
+def admin():#Admin Interface
     while True:
         print('1. Use Users table','2. Use Cars table','3. Use Transactions table','4. Log out',sep='\n')
         c=int(input('Enter your choice(1/2/3/4): '))
@@ -559,7 +560,7 @@ def admin():
         else:
             print('Invalid option')
             
-def login():
+def login():#Logging in a registered user and then opening the user or admin interface based on the type of logged in user
     global user_id
     global em
     em=input("Enter email :").strip().lower()
@@ -594,8 +595,8 @@ def login():
     else:
         user()
         
-cobj=mysql.connector.connect(host='localhost',user='root',password='root123',database='the_garage')
-if not cobj.is_connected():
+cobj=mysql.connector.connect(host='localhost',user='root',password='root123',database='the_garage')#To connect 'the_garage' database to the python program
+if not cobj.is_connected():#Checks the status of the connecttion of 'the_garage' database to the python program
     print('Error in connection')
 else:
     crsobj=cobj.cursor()

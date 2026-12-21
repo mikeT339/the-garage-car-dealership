@@ -47,6 +47,7 @@ Sample Records:
 
 INSERT INTO users (user_id, user_type, name, phone, email, place, password)
 VALUES ('A_1', 'Admin', 'Admin User', '9876543210', 'admin@thegarage', 'PQR City', 'Garage@2026');
+
 INSERT INTO users (user_id, user_type, name, phone, email, place, password)
 VALUES ('U_1', 'User', 'ABC', '9000000000', 'abc@gmail.com', 'XYZ City', 'ABC@1234');
 

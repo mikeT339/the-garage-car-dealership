@@ -60,8 +60,5 @@ INSERT INTO transactions (
     txn_id, car_id, user_id, type_of_transaction, txn_date,
     price, days, payment_mode, payment_status, payment_ref
 )
-VALUES (
-    'T_1', 'C_1', 'U_1', 'Purchase', '2026-12-20',
-    520000, NULL, 'UPI', 'Paid', 'UPI9876543210'
-);
-VALUES ('C_1', 'Toyota', 'Corolla', 'Sedan', 2023, 22000, 'Mid-range', 'Petrol', 16.50, NULL, 'Automatic', 85, 3, 'In Stock');
+VALUES ('T_1', 'C_1', 'U_1', 'Purchase', '2026-12-20', 520000, NULL, 'UPI', 'Paid', 'UPI9876543210');
+

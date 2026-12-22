@@ -563,7 +563,7 @@ def admin():# Admin Interface
 def login():# Logging in a registered user and then opening the user or admin interface based on the type of logged in user
     global user_id
     global em
-    em=input("Enter email :").strip().lower()
+    em=input("Enter email : ").strip().lower()
     while True:
         crsobj.execute("Select * from users ")
         data=crsobj.fetchall()

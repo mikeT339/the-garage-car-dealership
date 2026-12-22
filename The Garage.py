@@ -603,7 +603,7 @@ def login():# Logging in a registered user and then opening the user or admin in
         user()
         
 cobj=mysql.connector.connect(host='localhost',user='root',password='root123',database='the_garage')# To connect 'the_garage' database to the python program
-if not cobj.is_connected():# Checks the status of the connecttion of 'the_garage' database to the python program
+if not cobj.is_connected():# Checks the status of the connection of 'the_garage' database to the python program
     print('Error in connection')
 else:
     crsobj=cobj.cursor()

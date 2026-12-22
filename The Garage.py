@@ -344,7 +344,7 @@ def buy():# Buying a car
         else:
             d=None
             price=x[5]
-            print('Price= ',price)
+            print('Price = ',price)
             car_id=x[0]
             type_of_transaction='Buy'
             payment_process(car, brand, model, car_id, type_of_transaction, price, d)
@@ -363,7 +363,7 @@ def rent():# Renting a car
         else:
             d=int(input('Enter number of days you want to rent the car for: '))
             price=x[-3]*d
-            print('Price= ',price)
+            print('Price = ',price)
             car_id=x[0]
             type_of_transaction='Rent'
             payment_process(car, brand, model, car_id, type_of_transaction, price, d)

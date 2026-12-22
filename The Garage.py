@@ -491,9 +491,16 @@ def transactions_table():# Allows admim to view transaction table and change the
              y=crsobj.fetchone()
         elif c==2:
             crsobj.execute("Select * from transactions where payment_mode='Cash' ORDER BY CAST(SUBSTRING_INDEX(txn_id, '_', -1) AS UNSIGNED) ASC")
-            x=crsobj.fetchall()
-            for i in x:
-                print(i)
+            y=crsobj.fetchone()
+            while y!= None:
+             l=[]
+             for i in y:
+                 if i==y[4]:
+                     l.append(y[4].strftime("%Y/%m/%d"))
+                 else:
+                     l.append(i)
+             print(l)
+             y=crsobj.fetchone()
             txn_id=input('Enter transaction id of a transaction whose status is completed: ')
             crsobj.execute("UPDATE TRANSACTIONS SET payment_status='Paid' WHERE txn_id=%s",(txn_id,))
             cobj.commit()

@@ -3,7 +3,7 @@ USE the_garage;
 
 CREATE TABLE users (
     user_id VARCHAR(20) PRIMARY KEY,
-    user_type VARCHAR(20) NOT NULL,
+    user_type VARCHAR(10) NOT NULL,
     name VARCHAR(100) NOT NULL,
     phone VARCHAR(20) NOT NULL UNIQUE,
     email VARCHAR(120) NOT NULL UNIQUE,
@@ -20,7 +20,7 @@ CREATE TABLE cars (
     price INT NOT NULL,
     price_range VARCHAR(30) NOT NULL,
     fuel_type VARCHAR(20) NOT NULL,
-    mileage_kmpl DECIMAL(5,2) NULL,
+    mileage_kmpl FLOAT NULL,
     range_km INT NULL,
     transmission VARCHAR(20) NOT NULL,
     rent_per_day INT NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE transactions (
     user_id VARCHAR(20) NOT NULL,
     type_of_transaction VARCHAR(20) NOT NULL,
     txn_date DATE NOT NULL,
-    price INT NOT NULL,
+    amount INT NOT NULL,
     days INT NULL,
     payment_mode VARCHAR(30) NOT NULL,
     payment_status VARCHAR(20) NOT NULL,

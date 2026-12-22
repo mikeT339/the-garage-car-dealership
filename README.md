@@ -29,7 +29,8 @@ A Python-MySQL car dealership and rental application allowing users to search, f
   
 ## Setup & Installation
 1. **Create database and tables:** Run the commands in 'commands.sql' in MySQL
-2. **Install Python dependencies:** ```bash
+2. **Install Python dependencies:**
+   ```bash
    pip install -r requirements.txt
    ```
 3. **Run the python application:** Update host, user, password, and database in the_garage.py to match your local MySQL setup and then run the_garage.py.
